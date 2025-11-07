@@ -1,0 +1,33 @@
+name: Node.js CI Matrix Test
+
+on: [ push ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node-version: [ '18.x', '20.x', '21.x', '24.x' ]
+        package-files: [ 'package-up.json', 'package-x.json' ]
+        package-managers: [ 'npm', 'yarn' ]
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Install Node.js ${{ matrix.node-version }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+
+      - name: Create package.json from ${{ matrix['package-files'] }}
+        run: cp ${{ matrix['package-files'] }} package.json
+
+      - name: Install dependencies with ${{ matrix['package-managers'] }}
+        run: |
+          if [ "${{ matrix['package-managers'] }}" = "npm" ]; then
+            npm install
+          else
+            yarn install
+          fi
+      - name: Try installing with ci command for npm
+        if: matrix.package-managers == 'npm' && hashFiles('**/package-lock.json')
+        run: npm ci

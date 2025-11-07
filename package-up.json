@@ -1,0 +1,13 @@
+{
+  "name": "up-vs-x",
+  "version": "1.0.0",
+  "engines": {
+    "node": "^20.11"
+  },
+  "scripts": {
+    "test:ci": "npm ci"
+  },
+  "author": "",
+  "license": "ISC",
+  "description": ""
+}
